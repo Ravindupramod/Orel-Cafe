@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Video Analytics Platform - Design System Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Additional demo-specific styles */
+    .demo-section {
+      margin-bottom: var(--space-8);
+    }
+    
+    .demo-section__header {
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .component-showcase {
+      display: grid;
+      gap: var(--space-5);
+    }
+    
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+    
+    .nav-item:hover,
+    .nav-item.active {
+      background: var(--color-surface-2);
+      color: var(--color-text-primary);
+    }
+    
+    .nav-item.active {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--color-primary);
+      border-left: 3px solid var(--color-primary);
+    }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+      font-size: var(--text-caption);
+      font-weight: 500;
+    }
+    
+    .status-badge--online {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--color-success);
+    }
+    
+    .status-badge--offline {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--color-danger);
+    }
+    
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .logo__icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+    
+    .notification-stack {
+      position: fixed;
+      top: var(--space-4);
+      right: var(--space-4);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-grid">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="3"/>
+            <line x1="12" y1="2" x2="12" y2="6"/>
+            <line x1="12" y1="18" x2="12" y2="22"/>
+            <line x1="22" y1="12" x2="18" y2="12"/>
+            <line x1="6" y1="12" x2="2" y2="12"/>
+          </svg>
+        </div>
+        <span>Vision Analytics</span>
+      </div>
+      
+      <nav>
+        <a href="#" class="nav-item active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="23 7 16 12 23 17 23 7"/>
+            <rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+          <span>Live Streams</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Alerts</span>
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+      
+      <div style="margin-top: auto; padding-top: var(--space-6); border-top: 1px solid var(--color-border);">
+        <div class="caption mb-2">System Status</div>
+        <div class="flex flex-col gap-2">
+          <span class="status-badge status-badge--online">
+            <span class="status-dot"></span>
+            50 Cameras Online
+          </span>
+          <span class="status-badge status-badge--offline">
+            <span class="status-dot"></span>
+            2 Offline
+          </span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-4">
+        <div>
+          <h1>Real-Time Surveillance Dashboard</h1>
+          <p class="text-secondary text-mono">Last Updated: <span id="current-time">2026-01-20 08:49:22</span></p>
+        </div>
+        <button class="btn btn--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export Report
+        </button>
+      </div>
+      
+      <!-- Stats Grid -->
+      <div class="stat-grid">
+        <div class="data-widget">
+          <div class="data-widget__header">
+            <h3 class="data-widget__title">Current Occupancy</h3>
+          </div>
+          <div class="data-widget__value data-widget__value--warning">
+            <span class="ticker">342</span>
+          </div>
+          <div class="data-widget__capacity">/ 500 max capacity</div>
+          <div class="data-widget__trend data-widget__trend--up">
+            <span>↑</span>
+            <span>12% vs last hour</span>
+          </div>
+        </div>
+        
+        <div class="data-widget">
+          <div class="data-widget__header">
+            <h3 class="data-widget__title">Active Alerts</h3>
+          </div>
+          <div class="data-widget__value data-widget__value--danger">
+            <span class="ticker">3</span>
+          </div>
+          <div class="data-widget__capacity">2 critical, 1 warning</div>
+        </div>
+        
+        <div class="data-widget">
+          <div class="data-widget__header">
+            <h3 class="data-widget__title">Conversion Rate</h3>
+          </div>
+          <div class="data-widget__value data-widget__value--success">
+            <span class="ticker">24.8</span><span style="font-size: 20px;">%</span>
+          </div>
+          <div class="data-widget__capacity text-mono">85 transactions / 342 visitors</div>
+          <div class="data-widget__trend data-widget__trend--up">
+            <span>↑</span>
+            <span>3.2% vs yesterday</span>
+          </div>
+        </div>
+        
+        <div class="data-widget">
+          <div class="data-widget__header">
+            <h3 class="data-widget__title">Avg. Dwell Time</h3>
+          </div>
+          <div class="data-widget__value">
+            <span class="ticker text-mono">12m 34s</span>
+          </div>
+          <div class="data-widget__capacity">Zone A: High Interest</div>
+        </div>
+      </div>
+      
+      <!-- Video Grid Section -->
+      <div class="demo-section">
+        <div class="demo-section__header">
+          <h2>Live Camera Feeds</h2>
+          <p class="text-secondary">Real-time monitoring across 4 priority zones</p>
+        </div>
+        
+        <div class="grid-2col">
+          <!-- Video Card 1 - Normal State -->
+          <div class="video-card">
+            <div class="video-card__stream"></div>
+            <div class="video-card__overlay">
+              <!-- Simulated bounding box -->
+              <div class="video-card__bounding-box" style="left: 30%; top: 40%; width: 80px; height: 120px;">
+                <div class="video-card__label">ID: 402 | 98%</div>
+              </div>
+              <div class="video-card__bounding-box" style="left: 60%; top: 50%; width: 70px; height: 110px;">
+                <div class="video-card__label">ID: 403 | 95%</div>
+              </div>
+            </div>
+            <div class="video-card__metadata">
+              CAM-01: Main Entrance | 1080p | 30fps
+            </div>
+            <div class="video-card__controls">
+              <button class="btn btn--icon" title="Maximize">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                </svg>
+              </button>
+              <button class="btn btn--icon" title="Playback">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polygon points="10 8 16 12 10 16 10 8"/>
+                </svg>
+              </button>
+              <button class="btn btn--icon" title="Snapshot">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Video Card 2 - Anomaly Detected -->
+          <div class="video-card pulse-card">
+            <div class="video-card__stream"></div>
+            <div class="video-card__overlay">
+              <!-- Anomaly bounding box -->
+              <div class="video-card__bounding-box video-card__bounding-box--anomaly" style="left: 45%; top: 35%; width: 90px; height: 130px;">
+                <div class="video-card__label" style="background: rgba(239, 68, 68, 0.9);">
+                  ⚠️ RUNNING | ID: 789
+                </div>
+              </div>
+            </div>
+            <div class="video-card__metadata">
+              CAM-02: Restricted Zone B | 1080p | 30fps
+            </div>
+            <div class="video-card__controls">
+              <button class="btn btn--icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                </svg>
+              </button>
+              <button class="btn btn--icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polygon points="10 8 16 12 10 16 10 8"/>
+                </svg>
+              </button>
+              <button class="btn btn--icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Video Card 3 - Loading State -->
+          <div class="video-card video-card--loading">
+            <div class="video-card__stream"></div>
+            <div class="video-card__metadata">
+              CAM-03: Checkout Area | Connecting...
+            </div>
+          </div>
+          
+          <!-- Video Card 4 - Normal -->
+          <div class="video-card">
+            <div class="video-card__stream"></div>
+            <div class="video-card__overlay">
+              <div class="video-card__bounding-box" style="left: 25%; top: 45%; width: 75px; height: 115px;">
+                <div class="video-card__label">ID: 501 | 97%</div>
+              </div>
+              <div class="video-card__bounding-box" style="left: 55%; top: 38%; width: 80px; height: 118px;">
+                <div class="video-card__label">ID: 502 | 93%</div>
+              </div>
+              <div class="video-card__bounding-box" style="left: 75%; top: 52%; width: 72px; height: 108px;">
+                <div class="video-card__label">ID: 503 | 91%</div>
+              </div>
+            </div>
+            <div class="video-card__metadata">
+              CAM-04: Sales Floor | 1080p | 30fps
+            </div>
+            <div class="video-card__controls">
+              <button class="btn btn--icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                </svg>
+              </button>
+              <button class="btn btn--icon">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polygon points="10 8 16 12 10 16 10 8"/>
+                </svg>
+              </button>
+              <button class="btn btn--icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Timeline Component -->
+      <div class="demo-section">
+        <div class="demo-section__header">
+          <h2>Playback Timeline</h2>
+          <p class="text-secondary">Scrub through recorded footage with event markers</p>
+        </div>
+        
+        <div class="timeline">
+          <div class="timeline__track">
+            <div class="timeline__progress" style="width: 45%;"></div>
+            <div class="timeline__scrubber" style="left: 45%;"></div>
+            
+            <!-- Event Markers -->
+            <div class="timeline__marker timeline__marker--danger" style="left: 25%;" title="Security Alert: 14:32"></div>
+            <div class="timeline__marker timeline__marker--warning" style="left: 45%;" title="Loitering: 15:18"></div>
+            <div class="timeline__marker timeline__marker--danger" style="left: 72%;" title="Anomaly: 16:45"></div>
+            <div class="timeline__marker timeline__marker--info" style="left: 88%;" title="Peak Traffic: 17:30"></div>
+            
+            <div class="timeline__tooltip">15:18:42 - Loitering Detected</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <!-- Notification Stack -->
+  <div class="notification-stack">
+    <div class="alert alert--danger">
+      <div class="alert__icon">⚠️</div>
+      <div class="alert__content">
+        <div class="alert__title">Anomaly Detected: Zone B</div>
+        <div class="text-secondary" style="font-size: 12px;">Running behavior detected in restricted area</div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Update current time
+    function updateTime() {
+      const now = new Date();
+      const formatted = now.toISOString().slice(0, 19).replace('T', ' ');
+      document.getElementById('current-time').textContent = formatted;
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+    
+    // Simulate number ticker animation
+    function animateTicker() {
+      const tickers = document.querySelectorAll('.ticker');
+      tickers.forEach(ticker => {
+        const currentValue = parseInt(ticker.textContent);
+        // Random fluctuation for demo
+        if (Math.random() > 0.7) {
+          const newValue = currentValue + (Math.random() > 0.5 ? 1 : -1);
+          ticker.style.transform = 'translateY(-10px)';
+          ticker.style.opacity = '0';
+          setTimeout(() => {
+            ticker.textContent = newValue;
+            ticker.style.transform = 'translateY(0)';
+            ticker.style.opacity = '1';
+          }, 300);
+        }
+      });
+    }
+    setInterval(animateTicker, 5000);
+  </script>
+</body>
+</html>

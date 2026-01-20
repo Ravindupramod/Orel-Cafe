@@ -1,0 +1,32 @@
+# YOLOv8 model weights (will be auto-downloaded)
+*.pt
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Output files
+backend/output/*.mp4
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node modules (if using npm in future)
+node_modules/
+
+# Logs
+*.log
